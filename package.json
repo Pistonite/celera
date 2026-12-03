@@ -1,6 +1,6 @@
 {
     "name": "@pistonite/celera",
-    "version": "0.3.6",
+    "version": "0.3.7",
     "type": "module",
     "private": true,
     "description": "In-house UI framework",
@@ -27,9 +27,9 @@
         }
     },
     "dependencies": {
-        "@pistonite/pure": "^0.29.9",
-        "i18next": "^26.4.0",
-        "react-i18next": "^17.0.12"
+        "@pistonite/pure": "^0.29.10",
+        "i18next": "^27.2.10",
+        "react-i18next": "^18.0.3"
     },
     "peerDependencies": {
         "@fluentui/react-components": "^9",
@@ -37,8 +37,7 @@
         "react": "^19"
     },
     "devDependencies": {
-        "@types/react": "^19.2.18",
-        "eslint": "^10",
+        "@types/react": "^19.3.3",
         "mono-dev": "github:Pistonight/mono-dev#dist"
     },
     "files": [
@@ -57,6 +56,7 @@
     },
     "pistonight/mono-dev": {
         "lib": true,
-        "publish": true
+        "publish": true,
+        "oxlint": true
     }
 }

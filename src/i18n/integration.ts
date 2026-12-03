@@ -15,6 +15,7 @@ export const useTranslation = (
     options?: UseTranslationOptions,
 ): TranslatorFn => {
     const { t } = useTranslation_(namespace || "translation", options);
+    // @ts-expect-error i18next strict arguments checking
     return t;
 };
 
@@ -30,6 +31,7 @@ export const i18next = i18next_;
  * The i18next.t translation function
  * @function
  */
+// @ts-expect-error i18next strict arguments checking
 export const translate: TranslatorFn = t;
 
 /**

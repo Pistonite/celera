@@ -85,13 +85,13 @@ export const gale = <T extends string>(
         const projectStyles = useProjectLevelGriffelStyles();
         let componentStylesToGaleStringCache = cache.get(projectStyles);
         if (!componentStylesToGaleStringCache) {
-            const c = new Map();
+            const c = new Map<Record<string, string>, Map<string, string>>();
             cache.set(projectStyles, c);
             componentStylesToGaleStringCache = c;
         }
         let galeStringCache = componentStylesToGaleStringCache.get(STUB_COMPONENT_STYLES_KEY);
         if (!galeStringCache) {
-            const c = new Map();
+            const c = new Map<string, string>();
             componentStylesToGaleStringCache.set(STUB_COMPONENT_STYLES_KEY, c);
             galeStringCache = c;
         }
@@ -117,14 +117,14 @@ export const gale = <T extends string>(
             const projectStyles = useProjectLevelGriffelStyles();
             let componentStylesToGaleStringCache = cache.get(projectStyles);
             if (!componentStylesToGaleStringCache) {
-                const c = new Map();
+                const c = new Map<Record<GaleKeys<T>, string>, Map<string, string>>();
                 cache.set(projectStyles, c);
                 componentStylesToGaleStringCache = c;
             }
             const componentStyles = useComponentStyles();
             let galeStringCache = componentStylesToGaleStringCache.get(componentStyles);
             if (!galeStringCache) {
-                const c = new Map();
+                const c = new Map<string, string>();
                 componentStylesToGaleStringCache.set(componentStyles, c);
                 galeStringCache = c;
             }
