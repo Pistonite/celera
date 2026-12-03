@@ -7,7 +7,7 @@ const MAX_SPEED = 200;
 const ACCELERATION = 6.4;
 
 /**
- * React hoook to make it so that by default, mouse wheel scrolls horizontally,
+ * React hook to make it so that by default, mouse wheel scrolls horizontally,
  * and Shift + mouse wheel scrolls vertically
  *
  * ```typescript
@@ -117,6 +117,7 @@ export const useSwappedWheelScrollDirection = () => {
         return () => {
             controller.abort();
         };
+        // oxlint-disable-next-line react/exhaustive-effect-dependencies
     }, [serial]);
 
     return { ref: setElementRef, scrollToH, scrollToV };

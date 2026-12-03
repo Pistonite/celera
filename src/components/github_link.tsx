@@ -39,7 +39,7 @@ export const GitHubLink: React.FC<GitHubLinkProps> = (props) => {
 
     return (
         <MenuItem icon={$Icon} onClick={() => window.open(href, "_blank")}>
-            GitHub
+            {"GitHub"}
         </MenuItem>
     );
 };

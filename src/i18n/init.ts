@@ -69,5 +69,5 @@ const loadCeleraTranslations = async (language: string): Promise<Record<string, 
         "zh-TW",
     ] as const;
     const langToLoad = convertToSupportedLocaleIn(language, SupportedLocales) || "en-US";
-    return Strings[langToLoad];
+    return Strings[langToLoad] as Record<string, string>;
 };

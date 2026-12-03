@@ -15,7 +15,7 @@ export const getPreferredLocale = (): string => {
     return "";
 };
 
-const localizedLanguageNames = new Map();
+const localizedLanguageNames = new Map<string, string>();
 
 /**
  * Get the localized name of a language using `Intl.DisplayNames`.
@@ -29,13 +29,15 @@ export const getLocalizedLanguageName = (language: string): string => {
     if (language === "zh-TW") {
         return "\u7e41\u9ad4\u4e2d\u6587";
     }
-    if (localizedLanguageNames.has(language)) {
-        return localizedLanguageNames.get(language);
+    const cached = localizedLanguageNames.get(language);
+    if (cached) {
+        return cached;
     }
     const languageWithoutLocale = language.split("-")[0];
     const localized = new Intl.DisplayNames([language], {
         type: "language",
     }).of(languageWithoutLocale);
-    localizedLanguageNames.set(language, localized);
-    return localized || language;
+    const calculated = localized || language;
+    localizedLanguageNames.set(language, calculated);
+    return calculated;
 };
