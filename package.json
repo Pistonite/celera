@@ -1,6 +1,6 @@
 {
     "name": "@pistonite/celera",
-    "version": "0.3.7",
+    "version": "0.3.8",
     "type": "module",
     "private": true,
     "description": "In-house UI framework",
@@ -27,7 +27,7 @@
         }
     },
     "dependencies": {
-        "@pistonite/pure": "^0.29.10",
+        "@pistonite/pure": "^0.29.11",
         "i18next": "^27.2.10",
         "react-i18next": "^18.0.3"
     },
