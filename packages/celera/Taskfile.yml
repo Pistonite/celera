@@ -14,7 +14,10 @@ tasks:
   fix:
     - task: ecma:fix
   build:
+    - task: build-theme
     - task: ecma:lib-build
+  build-theme:
+    - node build-catppuccin.ts
   test:
     - task: ecma:test
 
@@ -37,4 +40,5 @@ tasks:
     - task: check
     - task: test
     - task: doc
+    - task: build-theme
     - task: ecma:publish

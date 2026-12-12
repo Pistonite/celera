@@ -56,6 +56,7 @@ export {
 } from "#pref";
 
 export {
+    catppuccinBrands,
     gale,
     galeStyles,
     galeFlexStyles,
@@ -67,6 +68,8 @@ export {
     galeColorStyles,
     injectStyle,
     ThemeProvider,
+    type CatppuccinBrand,
+    type ThemeProviderProps,
     type GaleEngine,
     type GaleLocalKey,
     type GaleHook,

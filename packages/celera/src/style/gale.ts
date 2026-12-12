@@ -308,7 +308,7 @@ export const galeLayoutStyles = {
     "pos-abs": { position: "absolute" },
     "all-0": { top: 0, left: 0, right: 0, bottom: 0 },
     "border-box": { boxSizing: "border-box" },
-    "margin-0": { margin: 0, },
+    "margin-0": { margin: 0 },
 } as const;
 
 /** Pre-defined display styles */
@@ -394,7 +394,7 @@ export const galeColorStyles = <TNAMES extends string>(
         const v = names[n];
         out[`fg-${n}`] = { color: v };
         out[`bg-${n}`] = { backgroundColor: v };
-        out[`border-${n}`] = { 
+        out[`border-${n}`] = {
             borderTopColor: v,
             borderBottomColor: v,
             borderLeftColor: v,

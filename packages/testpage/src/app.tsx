@@ -1,5 +1,14 @@
-import { Link, Title1, tokens } from "@fluentui/react-components";
-import { DarkToggle, galeStyles, GitHubLink, type GaleLocalKey } from "@pistonite/celera";
+import { useState } from "react";
+import { Dropdown, Link, Option, Switch, Title1, tokens } from "@fluentui/react-components";
+import {
+    catppuccinBrands,
+    DarkToggle,
+    galeStyles,
+    GitHubLink,
+    ThemeProvider,
+    type CatppuccinBrand,
+    type GaleLocalKey,
+} from "@pistonite/celera";
 
 import { Section } from "./section.tsx";
 import { toSectionId } from "./section_id.ts";
@@ -29,6 +38,9 @@ const SECTIONS: [string, React.FC][] = [
 ];
 
 const styles = galeStyles({
+    "brand-picker": {
+        minWidth: "130px",
+    },
     page: {
         minHeight: "100vh",
     },
@@ -43,6 +55,29 @@ type K = {} & GaleLocalKey<keyof typeof styles>;
 const useStyles = useStyleEngine.extend<K>(styles);
 
 export const App: React.FC = () => {
+    const [catppuccin, setCatppuccin] = useState(true);
+    const [brand, setBrand] = useState<CatppuccinBrand>("blue");
+    return (
+        <ThemeProvider catppuccin={catppuccin} brand={brand}>
+            <Page
+                catppuccin={catppuccin}
+                onCatppuccinChange={setCatppuccin}
+                brand={brand}
+                onBrandChange={setBrand}
+            />
+        </ThemeProvider>
+    );
+};
+
+interface PageProps {
+    catppuccin: boolean;
+    onCatppuccinChange: (catppuccin: boolean) => void;
+    brand: CatppuccinBrand;
+    onBrandChange: (brand: CatppuccinBrand) => void;
+}
+
+const Page: React.FC<PageProps> = (props) => {
+    const { catppuccin, onCatppuccinChange, brand, onBrandChange } = props;
     const m = useStyles();
     return (
         <div className={m("c-page bg-base")}>
@@ -55,6 +90,25 @@ export const App: React.FC = () => {
                         </Link>
                     ))}
                 </nav>
+                <Switch
+                    label="Catppuccin"
+                    checked={catppuccin}
+                    onChange={(_, { checked }) => onCatppuccinChange(checked)}
+                />
+                <Dropdown
+                    className={m("c-brand-picker")}
+                    aria-label="Brand color"
+                    disabled={!catppuccin}
+                    value={brand}
+                    selectedOptions={[brand]}
+                    onOptionSelect={(_, { optionValue }) =>
+                        onBrandChange(optionValue as CatppuccinBrand)
+                    }
+                >
+                    {catppuccinBrands.map((name) => (
+                        <Option key={name}>{name}</Option>
+                    ))}
+                </Dropdown>
                 <DarkToggle />
                 <GitHubLink href="https://github.com/Pistonite/celera" />
             </header>
