@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { StrictMode } from "react";
-import { initDark, initLocale, ThemeProvider } from "@pistonite/celera";
+import { initDark, initLocale } from "@pistonite/celera";
 
 import { App } from "./app.tsx";
 
@@ -12,8 +12,6 @@ await initLocale({
 
 createRoot(document.getElementById("-root-") as HTMLDivElement).render(
     <StrictMode>
-        <ThemeProvider>
-            <App />
-        </ThemeProvider>
+        <App />
     </StrictMode>,
 );

@@ -1,4 +1,5 @@
 packages:
-  - testpage
+  - packages/celera
+  - packages/testpage
 minimumReleaseAgeExclude:
   - '@pistonite/*'

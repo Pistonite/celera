@@ -1,0 +1,65 @@
+{
+    "name": "@pistonite/celera",
+    "version": "0.3.9",
+    "type": "module",
+    "private": true,
+    "description": "In-house UI framework",
+    "homepage": "https://github.com/Pistonite/celera",
+    "bugs": {
+        "url": "https://github.com/Pistonite/celera/issues"
+    },
+    "license": "MIT",
+    "author": "Pistonight <pistonknight@outlook.com>",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Pistonite/celera.git"
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "^12",
+            "onFail": "error"
+        },
+        "runtime": {
+            "name": "node",
+            "version": "^26.14.0",
+            "onFail": "error"
+        }
+    },
+    "dependencies": {
+        "@pistonite/pure": "^0.29.11",
+        "i18next": "^27.2.10",
+        "react-i18next": "^18.0.3"
+    },
+    "peerDependencies": {
+        "@fluentui/react-components": "^9",
+        "@fluentui/react-icons": "^2",
+        "react": "^19"
+    },
+    "devDependencies": {
+        "@types/react": "^19.3.3",
+        "mono-dev": "github:Pistonight/mono-dev#dist"
+    },
+    "files": [
+        "src/**/*"
+    ],
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "imports": {
+        "#components": "./src/components/index.ts",
+        "#hooks": "./src/hooks/index.ts",
+        "#i18n": "./src/i18n/index.ts",
+        "#pref": "./src/pref/index.ts",
+        "#style": "./src/style/index.ts",
+        "#util": "./src/util/index.ts"
+    },
+    "pistonight/mono-dev": {
+        "lib": true,
+        "publish": true,
+        "oxlint": true,
+        "nocheck": [
+            "testpage/**/*"
+        ]
+    }
+}
