@@ -1,5 +1,4 @@
 # celera
 
-Celera is the in-house widget UI framework.
-
-This should not be considered production ready and is very unstable.
+Celera is the internal UI framework for Piston apps.
+It should not be considered ready-to-use for outside projects and is very unstable.
