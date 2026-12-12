@@ -23,12 +23,12 @@ import { log } from "#util";
  *         ...galeFlexStyles,
  *         ...galeWhStyles(100),
  *     });
- *     export type StyleKey = {} & keyof typeof projectStyles;
- *     export const useStyleEngine = gale<StyleKey>(projectStyles);
+ *     export type K = {} & keyof typeof projectStyles;
+ *     export const useStyleEngine = gale<K>(projectStyles);
  *     ```
  * - Project-level styles defined with `gale` function directly. For example:
  *     ```typescript
- *     import { gale, galeStyles, galeFlexStyles } from "@pistonite/celera";
+ *     import { gale, galeStyles, galeFlexStyles, type GaleLocalKey } from "@pistonite/celera";
  *
  *     const projectStyles = galeStyles({
  *         ...galeFlexStyles,
@@ -36,14 +36,14 @@ import { log } from "#util";
  *             padding: 8
  *         }
  *     });
- *     export type StyleKey = {} & keyof typeof projectStyles;
- *     export const useStyleEngine = gale<StyleKey>(projectStyles);
+ *     export type K = {} & keyof typeof projectStyles;
+ *     export const useStyleEngine = gale<K>(projectStyles);
  *     ```
  * - Lastly, component-level styles defined with `useStyleEngine` exported from above.
  *   This is similar to `makeStyles` from `griffel`. Naming the styles
  *   is optional if the styles list is short.
  *     ```typescript
- *     import { galeStyles } from "@pistonite/celera";
+ *     import { galeStyles, GaleLocalKey } from "@pistonite/celera";
  *     import { useStyleEngine } from "./path/to/my_style.ts";
  *
  *     const styles = galeStyles({
@@ -51,8 +51,8 @@ import { log } from "#util";
  *             width: 500
  *         }
  *     });
- *     type Styles = {} & keyof typeof styles;
- *     const useStyles = useStyleEngine.extend<Styles>(styles);
+ *     type K = {} & GaleLocalKey<keyof typeof styles>;
+ *     const useStyles = useStyleEngine.extend<K>(styles);
  *     ```
  *
  * To use the style engine in a component, either invoke the project-level hook `useStyleEngine()`,
