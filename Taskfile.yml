@@ -20,6 +20,8 @@ tasks:
     - task: testpage:fix
   test:
     - task: celera:test
+  build:
+    - task: celera:build
 
   upgrade:
     - >
