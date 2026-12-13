@@ -1,0 +1,35 @@
+version: '3'
+
+includes:
+  common:
+    taskfile: ./node_modules/mono-dev/task/common.yaml
+    flatten: true
+    optional: true
+
+  celera:   { taskfile: ./packages/celera,    dir: ./packages/celera,   internal: true }
+  testpage: { taskfile: ./packages/testpage,  dir: ./packages/testpage, internal: true }
+
+tasks: 
+  install:
+    - pnpm install
+  check:
+    - task: celera:check
+    - task: testpage:check
+  fix:
+    - task: celera:fix
+    - task: testpage:fix
+  test:
+    - task: celera:test
+
+  upgrade:
+    - >
+      pnpm up @pistonite/pure mono-dev
+      @types/react i18next react-i18next
+      @fluentui/react-components @fluentui/react-icons
+    - pnpm dedupe
+    - pnpm dedupe --check
+    - task: install
+
+  publish:
+    - task: celera:publish
+

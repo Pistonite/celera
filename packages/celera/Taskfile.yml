@@ -7,8 +7,6 @@ includes:
     optional: true
 
 tasks:
-  install:
-    - pnpm install
   check:
     - task: ecma:check
   fix:
@@ -25,15 +23,6 @@ tasks:
     - task: ecma:doc-build
   dev-doc:
     - task: ecma:doc-dev
-
-  upgrade:
-    - >
-      pnpm up @pistonite/pure mono-dev
-      @types/react i18next react-i18next
-      @fluentui/react-components @fluentui/react-icons
-    - pnpm dedupe
-    - pnpm dedupe --check
-    - task: install
 
   publish:
     - rm -rf dist
