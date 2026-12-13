@@ -1,5 +1,6 @@
 # celera
 
-Celera is the in-house widget UI framework.
+![slop](https://img.shields.io/badge/slop-3%25-blue)
 
-This should not be considered production ready and is very unstable.
+Celera is the internal UI framework for Piston apps.
+It should not be considered ready-to-use for outside projects and is very unstable.

@@ -1,0 +1,9 @@
+node_modules
+/dist
+.eslintcache
+.prettierignore
+eslint.config.js
+oxlint.config.*
+tsconfig*.json
+/mono-dev
+/docs

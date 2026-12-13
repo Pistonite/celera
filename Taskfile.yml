@@ -1,27 +1,27 @@
 version: '3'
 
 includes:
-  ecma:
-    taskfile: ./node_modules/mono-dev/task/ecma.yaml
-    internal: true
+  common:
+    taskfile: ./node_modules/mono-dev/task/common.yaml
+    flatten: true
     optional: true
 
-tasks:
+  celera:   { taskfile: ./packages/celera,    dir: ./packages/celera,   internal: true }
+  testpage: { taskfile: ./packages/testpage,  dir: ./packages/testpage, internal: true }
+
+tasks: 
   install:
     - pnpm install
   check:
-    - task: ecma:check
+    - task: celera:check
+    - task: testpage:check
   fix:
-    - task: ecma:fix
-  build:
-    - task: ecma:lib-build
+    - task: celera:fix
+    - task: testpage:fix
   test:
-    - task: ecma:test
-
-  doc:
-    - task: ecma:doc-build
-  dev-doc:
-    - task: ecma:doc-dev
+    - task: celera:test
+  build:
+    - task: celera:build
 
   upgrade:
     - >
@@ -33,8 +33,5 @@ tasks:
     - task: install
 
   publish:
-    - rm -rf dist
-    - task: check
-    - task: test
-    - task: doc
-    - task: ecma:publish
+    - task: celera:publish
+

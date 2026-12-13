@@ -1,0 +1,33 @@
+version: '3'
+
+includes:
+  ecma:
+    taskfile: ./node_modules/mono-dev/task/ecma.yaml
+    internal: true
+    optional: true
+
+tasks:
+  check:
+    - task: ecma:check
+  fix:
+    - task: ecma:fix
+  build:
+    - task: build-theme
+    - task: ecma:lib-build
+  build-theme:
+    - node build-catppuccin.ts
+  test:
+    - task: ecma:test
+
+  doc:
+    - task: ecma:doc-build
+  dev-doc:
+    - task: ecma:doc-dev
+
+  publish:
+    - rm -rf dist
+    - task: check
+    - task: test
+    - task: doc
+    - task: build-theme
+    - task: ecma:publish
